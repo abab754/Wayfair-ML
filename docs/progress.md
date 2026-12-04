@@ -41,3 +41,58 @@ Results on val (72 queries):
 Feature importance (gain): product_name_overlap (5548) >> dense_score (2399) >> query_token_overlap (1692) >> bm25_score (1633) >> category_match (945) >> description_len (601) >> search_text_len (476) >> review_count (395) >> rating_count (310) >> average_rating (167).
 
 **Surprise:** product_name_overlap dominates feature importance — whether query terms appear in the product name matters far more than raw retriever scores. Recall@100 jumped from 0.32 to 0.80 because the LTR pipeline uses a union of BM25+dense top-100 candidates (~170 per query), vastly expanding the candidate pool. Latency not measured locally due to OOM; will measure when deploying (Sprint 5).
+
+## Sprint 4 — LLM query understanding + grounded explanations
+
+Built an LLM-powered query understanding layer using the Claude API (Haiku 5.5 model) with four components:
+
+**1. Query Parser** (`src/wands/llm/query_parser.py`): Sends raw queries to Claude with structured JSON output to extract constraints: product_type, style, room, color, material, price_min/max, brand, size. Uses `output_config.format` with a JSON schema for guaranteed valid output. Effort set to `low` since this is simple extraction.
+
+**2. Hard-Query Router** (`src/wands/llm/router.py`): Heuristic classifier that identifies "hard" queries based on: price words ($, under, cheap), style words (modern, rustic, farmhouse), room words (bathroom, outdoor), vague words (something, looking for), or length (5+ words). Of 72 val queries, 24 (33%) are classified as hard. Only hard queries are sent to the LLM, saving 67% of API calls.
+
+**3. Grounded Explainer** (`src/wands/llm/explainer.py`): Generates one-line "why this matches" explanations for top results using only product attributes. The prompt explicitly prohibits inventing features. Explanations correctly identify poor matches (e.g., "This is a poor match: the Rustic Oak Bar Stool is a rustic, distressed solid oak bar stool, not a modern desk chair.").
+
+**4. Constraint Boosting Pipeline** (`src/wands/llm/pipeline.py`): Applies parsed constraints as score boosts on top of LTR-ranked candidates. Matching product_type in the name/category gives +1.0, style match +0.8, color/material +0.7, etc. Price violations receive a penalty of -1.5.
+
+### Eval results (val, 72 queries)
+
+| Pipeline | NDCG@10 | MRR | Recall@100 | vs LTR |
+|---|---|---|---|---|
+| LTR baseline | 0.7233 | 0.8417 | 0.8017 | -- |
+| LLM + router (24 queries to LLM) | 0.7262 | 0.8432 | 0.8102 | +0.4% |
+| LLM all queries | **0.7359** | **0.8486** | 0.8092 | **+1.7%** |
+
+Hard vs easy breakdown:
+
+| Pipeline | Hard NDCG@10 (n=24) | Easy NDCG@10 (n=48) |
+|---|---|---|
+| LTR baseline | 0.7549 | 0.7075 |
+| LLM + router | 0.7636 | 0.7075 |
+| LLM all | 0.7636 | 0.7220 |
+
+The LLM layer improves hard queries by +1.2% NDCG when routed, and also improves easy queries when applied universally (+2.0%). The router successfully avoids hurting easy queries (unchanged at 0.7075 when skipped).
+
+### Hallucination audit
+
+Ran 72 (query, top-1 product) explanation pairs through a hallucination checker (also Claude Haiku 5.5):
+
+- Grounded: 61/72 (84.7%)
+- Hallucinated: 11/72 (15.3%)
+
+Most flagged "hallucinations" are borderline: the checker flags negative assertions about missing features ("not a Moen-branded product"), claims about query matching rather than product attributes, and truncated outputs. True product-attribute fabrication is rare: only 2-3 of 11 cases involved an actual unsupported claim about a product feature.
+
+### Cost
+
+| Component | Cost per 1,000 queries |
+|---|---|
+| Query parser | $0.13 |
+| Explainer (top-1 per query) | $0.10 |
+| Total (parser + explainer) | $0.23 |
+
+Using Haiku 5.5 at $0.10/$0.50 per MTok with effort=low keeps costs extremely low. With the router, only 33% of queries go to the LLM, reducing effective cost to ~$0.08 per 1,000 queries for parsing alone.
+
+### Caching
+
+Both parser and explainer use in-memory caches keyed on (query) and (query, product_id) respectively. Repeated identical queries return instantly with zero API cost. For production, this would be replaced with Redis or similar.
+
+**Surprise:** The LLM helps even on "easy" queries. Applying constraint parsing universally gives a +2.0% NDCG lift on easy queries. The router's value is primarily cost savings, not quality improvement. The structured output format with JSON schema guarantees well-formed responses, but occasional parse failures still occur (~2% of calls) and need graceful fallback. Hallucination rate is higher than expected at 15.3%, but most flags are false positives from the strict checker rather than actual fabricated claims.
