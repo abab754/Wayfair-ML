@@ -1,0 +1,660 @@
+{
+  "ltr_baseline": {
+    "ndcg@10": 0.7233,
+    "mrr": 0.8417,
+    "recall@100": 0.8017
+  },
+  "llm_routed": {
+    "ndcg@10": 0.7262,
+    "mrr": 0.8432,
+    "recall@100": 0.8102
+  },
+  "llm_all": {
+    "ndcg@10": 0.7359,
+    "mrr": 0.8486,
+    "recall@100": 0.8092
+  },
+  "router": {
+    "hard_queries": 24,
+    "easy_queries": 48,
+    "total": 72
+  },
+  "parser_cost_routed": {
+    "model": "claude-haiku-5-5",
+    "calls": 24,
+    "cache_hits": 0,
+    "total_input_tokens": 21005,
+    "total_output_tokens": 1890,
+    "input_cost_usd": 0.0021,
+    "output_cost_usd": 0.000945,
+    "total_cost_usd": 0.003046,
+    "cost_per_1000_queries": 0.1269
+  },
+  "parser_cost_all": {
+    "model": "claude-haiku-5-5",
+    "calls": 72,
+    "cache_hits": 0,
+    "total_input_tokens": 62859,
+    "total_output_tokens": 5903,
+    "input_cost_usd": 0.006286,
+    "output_cost_usd": 0.002952,
+    "total_cost_usd": 0.009237,
+    "cost_per_1000_queries": 0.1283
+  },
+  "by_query_class_routed": {
+    "Accent Chairs": {
+      "ndcg@10": 0.8308,
+      "mrr": 1.0,
+      "recall@100": 0.8981,
+      "count": 2
+    },
+    "Accent Pillows": {
+      "ndcg@10": 1.0,
+      "mrr": 1.0,
+      "recall@100": 0.6931,
+      "count": 1
+    },
+    "Accent Stools": {
+      "ndcg@10": 0.4073,
+      "mrr": 0.5,
+      "recall@100": 0.8824,
+      "count": 1
+    },
+    "Area Rugs": {
+      "ndcg@10": 0.435,
+      "mrr": 0.5345,
+      "recall@100": 0.9143,
+      "count": 4
+    },
+    "Bedding Sets": {
+      "ndcg@10": 0.7493,
+      "mrr": 1.0,
+      "recall@100": 0.7223,
+      "count": 2
+    },
+    "Beds": {
+      "ndcg@10": 1.0,
+      "mrr": 1.0,
+      "recall@100": 0.7107,
+      "count": 1
+    },
+    "Bike And Sport Racks": {
+      "ndcg@10": 0.8166,
+      "mrr": 1.0,
+      "recall@100": 0.9192,
+      "count": 1
+    },
+    "Bookcases": {
+      "ndcg@10": 0.503,
+      "mrr": 1.0,
+      "recall@100": 0.7273,
+      "count": 1
+    },
+    "Cabinet and Drawer Pulls": {
+      "ndcg@10": 0.0,
+      "mrr": 0.0909,
+      "recall@100": 1.0,
+      "count": 1
+    },
+    "Candle Holders": {
+      "ndcg@10": 0.0643,
+      "mrr": 0.1667,
+      "recall@100": 0.5122,
+      "count": 1
+    },
+    "Coffee & Cocktail Tables": {
+      "ndcg@10": 1.0,
+      "mrr": 1.0,
+      "recall@100": 0.5882,
+      "count": 1
+    },
+    "Cookware Sets": {
+      "ndcg@10": 1.0,
+      "mrr": 1.0,
+      "recall@100": 0.9677,
+      "count": 1
+    },
+    "Curtains & Drapes": {
+      "ndcg@10": 1.0,
+      "mrr": 1.0,
+      "recall@100": 0.7143,
+      "count": 1
+    },
+    "Deck Boxes": {
+      "ndcg@10": 0.8576,
+      "mrr": 1.0,
+      "recall@100": 0.7843,
+      "count": 1
+    },
+    "Decorative Objects": {
+      "ndcg@10": 1.0,
+      "mrr": 1.0,
+      "recall@100": 0.6993,
+      "count": 1
+    },
+    "Desks": {
+      "ndcg@10": 0.1574,
+      "mrr": 1.0,
+      "recall@100": 0.907,
+      "count": 1
+    },
+    "Dining Chairs": {
+      "ndcg@10": 1.0,
+      "mrr": 1.0,
+      "recall@100": 0.7388,
+      "count": 1
+    },
+    "Dining Tables": {
+      "ndcg@10": 0.7871,
+      "mrr": 1.0,
+      "recall@100": 0.7664,
+      "count": 2
+    },
+    "Dressers & Chests": {
+      "ndcg@10": 0.8828,
+      "mrr": 1.0,
+      "recall@100": 0.6061,
+      "count": 3
+    },
+    "End Tables": {
+      "ndcg@10": 1.0,
+      "mrr": 1.0,
+      "recall@100": 0.7735,
+      "count": 3
+    },
+    "Floor & Wall Tile": {
+      "ndcg@10": 0.9208,
+      "mrr": 1.0,
+      "recall@100": 0.9103,
+      "count": 2
+    },
+    "Furniture Cushions": {
+      "ndcg@10": 1.0,
+      "mrr": 1.0,
+      "recall@100": 0.8478,
+      "count": 1
+    },
+    "Hampers & Baskets": {
+      "ndcg@10": 0.9132,
+      "mrr": 1.0,
+      "recall@100": 0.8431,
+      "count": 1
+    },
+    "Kids Desks": {
+      "ndcg@10": 0.2154,
+      "mrr": 0.1667,
+      "recall@100": 0.6316,
+      "count": 1
+    },
+    "Lighting Shades": {
+      "ndcg@10": 0.495,
+      "mrr": 0.5,
+      "recall@100": 0.9615,
+      "count": 1
+    },
+    "Log Storage": {
+      "ndcg@10": 0.6395,
+      "mrr": 1.0,
+      "recall@100": 0.7778,
+      "count": 1
+    },
+    "Office Chairs": {
+      "ndcg@10": 0.9266,
+      "mrr": 1.0,
+      "recall@100": 0.9138,
+      "count": 1
+    },
+    "Office Storage Cabinets": {
+      "ndcg@10": 0.8306,
+      "mrr": 1.0,
+      "recall@100": 0.9558,
+      "count": 2
+    },
+    "Outdoor Conversation Sets": {
+      "ndcg@10": 0.4579,
+      "mrr": 0.6667,
+      "recall@100": 0.6434,
+      "count": 3
+    },
+    "Patio Bar Stools": {
+      "ndcg@10": 0.1302,
+      "mrr": 0.25,
+      "recall@100": 0.9697,
+      "count": 1
+    },
+    "Pendant Lights": {
+      "ndcg@10": 1.0,
+      "mrr": 1.0,
+      "recall@100": 0.9667,
+      "count": 1
+    },
+    "Plant & Telephone Tables": {
+      "ndcg@10": 1.0,
+      "mrr": 1.0,
+      "recall@100": 0.6923,
+      "count": 1
+    },
+    "Plates & Saucers": {
+      "ndcg@10": 1.0,
+      "mrr": 1.0,
+      "recall@100": 0.8614,
+      "count": 1
+    },
+    "Range Hoods": {
+      "ndcg@10": 1.0,
+      "mrr": 1.0,
+      "recall@100": 0.9694,
+      "count": 1
+    },
+    "Recliners": {
+      "ndcg@10": 0.5331,
+      "mrr": 0.5556,
+      "recall@100": 0.8145,
+      "count": 2
+    },
+    "Sectionals": {
+      "ndcg@10": 1.0,
+      "mrr": 1.0,
+      "recall@100": 0.7634,
+      "count": 1
+    },
+    "Sheets And Sheet Sets": {
+      "ndcg@10": 1.0,
+      "mrr": 1.0,
+      "recall@100": 0.9747,
+      "count": 1
+    },
+    "Shoe Storage": {
+      "ndcg@10": 0.5474,
+      "mrr": 1.0,
+      "recall@100": 0.9091,
+      "count": 1
+    },
+    "Shower & Tub Doors": {
+      "ndcg@10": 0.6865,
+      "mrr": 1.0,
+      "recall@100": 0.7304,
+      "count": 1
+    },
+    "Shower Heads": {
+      "ndcg@10": 0.9266,
+      "mrr": 1.0,
+      "recall@100": 0.9535,
+      "count": 1
+    },
+    "Sofas": {
+      "ndcg@10": 0.3333,
+      "mrr": 0.1429,
+      "recall@100": 1.0,
+      "count": 1
+    },
+    "String Lights": {
+      "ndcg@10": 0.9895,
+      "mrr": 1.0,
+      "recall@100": 1.0,
+      "count": 1
+    },
+    "TV Stands & Entertainment Centers": {
+      "ndcg@10": 0.8196,
+      "mrr": 1.0,
+      "recall@100": 0.5882,
+      "count": 1
+    },
+    "Unknown": {
+      "ndcg@10": 0.1564,
+      "mrr": 0.1429,
+      "recall@100": 1.0,
+      "count": 1
+    },
+    "Vanities": {
+      "ndcg@10": 0.2201,
+      "mrr": 1.0,
+      "recall@100": 1.0,
+      "count": 1
+    },
+    "Vanity Lighting": {
+      "ndcg@10": 0.9669,
+      "mrr": 1.0,
+      "recall@100": 0.7462,
+      "count": 1
+    },
+    "Wall & Accent Mirrors": {
+      "ndcg@10": 0.9166,
+      "mrr": 1.0,
+      "recall@100": 0.813,
+      "count": 2
+    },
+    "Wall Art": {
+      "ndcg@10": 0.7259,
+      "mrr": 0.8333,
+      "recall@100": 0.7853,
+      "count": 6
+    },
+    "Wall Clocks": {
+      "ndcg@10": 1.0,
+      "mrr": 1.0,
+      "recall@100": 0.5848,
+      "count": 1
+    },
+    "Wall D\u00e9cor": {
+      "ndcg@10": 0.2622,
+      "mrr": 0.5,
+      "recall@100": 0.8333,
+      "count": 1
+    },
+    "Wall Plates": {
+      "ndcg@10": 1.0,
+      "mrr": 1.0,
+      "recall@100": 0.7752,
+      "count": 1
+    }
+  },
+  "by_query_class_all": {
+    "Accent Chairs": {
+      "ndcg@10": 0.8909,
+      "mrr": 1.0,
+      "recall@100": 0.919,
+      "count": 2
+    },
+    "Accent Pillows": {
+      "ndcg@10": 1.0,
+      "mrr": 1.0,
+      "recall@100": 0.703,
+      "count": 1
+    },
+    "Accent Stools": {
+      "ndcg@10": 0.4131,
+      "mrr": 0.5,
+      "recall@100": 0.7941,
+      "count": 1
+    },
+    "Area Rugs": {
+      "ndcg@10": 0.5734,
+      "mrr": 0.7576,
+      "recall@100": 0.9143,
+      "count": 4
+    },
+    "Bedding Sets": {
+      "ndcg@10": 0.722,
+      "mrr": 1.0,
+      "recall@100": 0.78,
+      "count": 2
+    },
+    "Beds": {
+      "ndcg@10": 1.0,
+      "mrr": 1.0,
+      "recall@100": 0.7107,
+      "count": 1
+    },
+    "Bike And Sport Racks": {
+      "ndcg@10": 0.8166,
+      "mrr": 1.0,
+      "recall@100": 0.9192,
+      "count": 1
+    },
+    "Bookcases": {
+      "ndcg@10": 0.4493,
+      "mrr": 0.5,
+      "recall@100": 0.7955,
+      "count": 1
+    },
+    "Cabinet and Drawer Pulls": {
+      "ndcg@10": 0.0,
+      "mrr": 0.0909,
+      "recall@100": 1.0,
+      "count": 1
+    },
+    "Candle Holders": {
+      "ndcg@10": 0.0643,
+      "mrr": 0.1667,
+      "recall@100": 0.6098,
+      "count": 1
+    },
+    "Coffee & Cocktail Tables": {
+      "ndcg@10": 1.0,
+      "mrr": 1.0,
+      "recall@100": 0.5882,
+      "count": 1
+    },
+    "Cookware Sets": {
+      "ndcg@10": 1.0,
+      "mrr": 1.0,
+      "recall@100": 0.9677,
+      "count": 1
+    },
+    "Curtains & Drapes": {
+      "ndcg@10": 1.0,
+      "mrr": 1.0,
+      "recall@100": 0.7143,
+      "count": 1
+    },
+    "Deck Boxes": {
+      "ndcg@10": 0.8576,
+      "mrr": 1.0,
+      "recall@100": 0.7843,
+      "count": 1
+    },
+    "Decorative Objects": {
+      "ndcg@10": 1.0,
+      "mrr": 1.0,
+      "recall@100": 0.6923,
+      "count": 1
+    },
+    "Desks": {
+      "ndcg@10": 0.1574,
+      "mrr": 1.0,
+      "recall@100": 0.907,
+      "count": 1
+    },
+    "Dining Chairs": {
+      "ndcg@10": 0.89,
+      "mrr": 1.0,
+      "recall@100": 0.7463,
+      "count": 1
+    },
+    "Dining Tables": {
+      "ndcg@10": 0.814,
+      "mrr": 1.0,
+      "recall@100": 0.7664,
+      "count": 2
+    },
+    "Dressers & Chests": {
+      "ndcg@10": 0.8828,
+      "mrr": 1.0,
+      "recall@100": 0.6043,
+      "count": 3
+    },
+    "End Tables": {
+      "ndcg@10": 1.0,
+      "mrr": 1.0,
+      "recall@100": 0.7709,
+      "count": 3
+    },
+    "Floor & Wall Tile": {
+      "ndcg@10": 0.9208,
+      "mrr": 1.0,
+      "recall@100": 0.9103,
+      "count": 2
+    },
+    "Furniture Cushions": {
+      "ndcg@10": 1.0,
+      "mrr": 1.0,
+      "recall@100": 0.8478,
+      "count": 1
+    },
+    "Hampers & Baskets": {
+      "ndcg@10": 0.8513,
+      "mrr": 1.0,
+      "recall@100": 0.8922,
+      "count": 1
+    },
+    "Kids Desks": {
+      "ndcg@10": 0.2154,
+      "mrr": 0.1667,
+      "recall@100": 0.6316,
+      "count": 1
+    },
+    "Lighting Shades": {
+      "ndcg@10": 0.6215,
+      "mrr": 0.5,
+      "recall@100": 0.9808,
+      "count": 1
+    },
+    "Log Storage": {
+      "ndcg@10": 0.6395,
+      "mrr": 1.0,
+      "recall@100": 0.6222,
+      "count": 1
+    },
+    "Office Chairs": {
+      "ndcg@10": 0.9266,
+      "mrr": 1.0,
+      "recall@100": 0.9138,
+      "count": 1
+    },
+    "Office Storage Cabinets": {
+      "ndcg@10": 0.8164,
+      "mrr": 1.0,
+      "recall@100": 0.8308,
+      "count": 2
+    },
+    "Outdoor Conversation Sets": {
+      "ndcg@10": 0.4915,
+      "mrr": 0.6667,
+      "recall@100": 0.6667,
+      "count": 3
+    },
+    "Patio Bar Stools": {
+      "ndcg@10": 0.1302,
+      "mrr": 0.25,
+      "recall@100": 0.9697,
+      "count": 1
+    },
+    "Pendant Lights": {
+      "ndcg@10": 1.0,
+      "mrr": 1.0,
+      "recall@100": 0.9667,
+      "count": 1
+    },
+    "Plant & Telephone Tables": {
+      "ndcg@10": 1.0,
+      "mrr": 1.0,
+      "recall@100": 0.6923,
+      "count": 1
+    },
+    "Plates & Saucers": {
+      "ndcg@10": 0.9052,
+      "mrr": 1.0,
+      "recall@100": 0.8614,
+      "count": 1
+    },
+    "Range Hoods": {
+      "ndcg@10": 1.0,
+      "mrr": 1.0,
+      "recall@100": 0.9694,
+      "count": 1
+    },
+    "Recliners": {
+      "ndcg@10": 0.5331,
+      "mrr": 0.5556,
+      "recall@100": 0.8145,
+      "count": 2
+    },
+    "Sectionals": {
+      "ndcg@10": 1.0,
+      "mrr": 1.0,
+      "recall@100": 0.7634,
+      "count": 1
+    },
+    "Sheets And Sheet Sets": {
+      "ndcg@10": 1.0,
+      "mrr": 1.0,
+      "recall@100": 1.0,
+      "count": 1
+    },
+    "Shoe Storage": {
+      "ndcg@10": 0.5474,
+      "mrr": 1.0,
+      "recall@100": 0.8889,
+      "count": 1
+    },
+    "Shower & Tub Doors": {
+      "ndcg@10": 0.6865,
+      "mrr": 1.0,
+      "recall@100": 0.7565,
+      "count": 1
+    },
+    "Shower Heads": {
+      "ndcg@10": 0.9266,
+      "mrr": 1.0,
+      "recall@100": 0.9535,
+      "count": 1
+    },
+    "Sofas": {
+      "ndcg@10": 0.3333,
+      "mrr": 0.1429,
+      "recall@100": 1.0,
+      "count": 1
+    },
+    "String Lights": {
+      "ndcg@10": 0.8987,
+      "mrr": 1.0,
+      "recall@100": 1.0,
+      "count": 1
+    },
+    "TV Stands & Entertainment Centers": {
+      "ndcg@10": 0.8196,
+      "mrr": 1.0,
+      "recall@100": 0.5882,
+      "count": 1
+    },
+    "Unknown": {
+      "ndcg@10": 0.1564,
+      "mrr": 0.1429,
+      "recall@100": 1.0,
+      "count": 1
+    },
+    "Vanities": {
+      "ndcg@10": 0.5353,
+      "mrr": 1.0,
+      "recall@100": 1.0,
+      "count": 1
+    },
+    "Vanity Lighting": {
+      "ndcg@10": 0.9669,
+      "mrr": 1.0,
+      "recall@100": 0.7462,
+      "count": 1
+    },
+    "Wall & Accent Mirrors": {
+      "ndcg@10": 0.8724,
+      "mrr": 1.0,
+      "recall@100": 0.7585,
+      "count": 2
+    },
+    "Wall Art": {
+      "ndcg@10": 0.7259,
+      "mrr": 0.8333,
+      "recall@100": 0.7914,
+      "count": 6
+    },
+    "Wall Clocks": {
+      "ndcg@10": 1.0,
+      "mrr": 1.0,
+      "recall@100": 0.5848,
+      "count": 1
+    },
+    "Wall D\u00e9cor": {
+      "ndcg@10": 0.2622,
+      "mrr": 0.5,
+      "recall@100": 0.8333,
+      "count": 1
+    },
+    "Wall Plates": {
+      "ndcg@10": 1.0,
+      "mrr": 1.0,
+      "recall@100": 0.7752,
+      "count": 1
+    }
+  }
+}

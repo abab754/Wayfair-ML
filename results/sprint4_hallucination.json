@@ -1,0 +1,210 @@
+{
+  "sample_size": 72,
+  "explainer_cost": {
+    "model": "claude-haiku-5-5",
+    "calls": 72,
+    "total_input_tokens": 48148,
+    "total_output_tokens": 5112,
+    "input_cost_usd": 0.004815,
+    "output_cost_usd": 0.002556,
+    "total_cost_usd": 0.007371,
+    "cost_per_1000_queries": 0.1024
+  },
+  "hallucination_rate": 0.1528,
+  "grounded_count": 61,
+  "hallucinated_count": 11,
+  "sample_explanations": [
+    {
+      "query": "leather dining chairs",
+      "product_name": "esse genuine leather upholstered dining chair",
+      "explanation": "This Esse dining chair has a genuine leather upholstered finish in beige with burnt oak legs and a modern style, matching your leather dining chairs search."
+    },
+    {
+      "query": "enclosed shoe rack",
+      "product_name": "kahl 36 pair shoe rack",
+      "explanation": "The Kahl 36 Pair Shoe Rack is a shoe storage unit with 12 rows of cubbies, which suggests a open-cubby design rather than an enclosed one, so it is only a partial match for an enclosed shoe rack."
+    },
+    {
+      "query": "marlon tufted queen bed",
+      "product_name": "marlon tufted upholstered standard bed",
+      "explanation": "This Marlon tufted upholstered standard bed matches the query by name and bed category, but its listed mattress size is king, not queen, so it is only a partial match."
+    },
+    {
+      "query": "eiffel tower wall art",
+      "product_name": "eiffel tower with stairs 5 piece wall art on wrapped canvas set",
+      "explanation": "This 5-piece Eiffel Tower wall art set on wrapped canvas matches your query, with fade-resistant giclee prints stretched over a wood frame, though its hierarchy lists it under Blue Wall Art."
+    },
+    {
+      "query": "wisdom stone river 3-3/4",
+      "product_name": "mix river random sized natural stone mosaic tile in gray/beige",
+      "explanation": "This Wisdom Stone-style mix river natural stone mosaic tile is a partial match: it's a river rock tile in gray/beige, but the attributes don't mention the 3-3/4 size or confirm the Wisdom Stone brand."
+    },
+    {
+      "query": "orren ellis l shaped desk",
+      "product_name": "simple modern l shape desk",
+      "explanation": "This simple modern L-shape computer desk in the Office Furniture Desks category matches your L-shaped desk search, with an MDF top and iron base."
+    },
+    {
+      "query": "tall storage cabinet",
+      "product_name": "66 '' h x 27 '' w x 15 '' d tall utility storage cabinet",
+      "explanation": "This 66-inch tall utility storage cabinet matches your query, offering 4 adjustable shelves and a gray resin finish in a compact 27-inch width and 15-inch depth."
+    },
+    {
+      "query": "ayesha curry kitchen",
+      "product_name": "ayesha curry crossback adult apron",
+      "explanation": "This Ayesha Curry crossback adult apron matches the kitchen query as a bold, machine-washable cotton blend kitchen linen in aqua, though it is an apron rather than a full kitchen item."
+    },
+    {
+      "query": "super bright lights",
+      "product_name": "tri-switch super bright night light",
+      "explanation": "This tri-switch super bright night light matches your query, offering 100 lumens of light and described as one of the brightest plug-in utility lights, with automatic dusk-to-dawn light-sensing."
+    },
+    {
+      "query": "non slip shower floor tile",
+      "product_name": "baltic 18 '' x 18 '' ceramic patterned wall & floor tile",
+      "explanation": "This patterned ceramic floor and wall tile lists shower floor as an installation location and a DCOF rating above 0.42, indicating slip resistance, though it is a decorative vintage design."
+    },
+    {
+      "query": "rooster decor",
+      "product_name": "pegram meta spring rooster decor",
+      "explanation": "Strong match: the Pegram Meta Spring Rooster Decor is a metal farmhouse rooster decorative object, categorized under Decorative Objects with animal subject matter."
+    },
+    {
+      "query": "kohen 5 drawer dresser",
+      "product_name": "kohen 5 drawer chest",
+      "explanation": "The Kohen 5 Drawer Chest is a strong match: a Dressers & Chests piece with five storage drawers, offering ample bedroom storage in a weathered oak finish."
+    },
+    {
+      "query": "5 gang light switch",
+      "product_name": "square 5-gang toggle light switch wall plate",
+      "explanation": "This square 5-gang toggle light switch wall plate matches your query directly, with five gangs and a standard size for a wall switch plate."
+    },
+    {
+      "query": "rack glass",
+      "product_name": "bataan hanging wine glass rack",
+      "explanation": "Bataan hanging wine glass rack holds 18 stemware pieces in a wood hanging design, making it a strong match for a glass rack query."
+    },
+    {
+      "query": "nursery end table",
+      "product_name": "newlin end table with storage",
+      "explanation": "Newlin end table with storage is a solid wood bedside piece with a drawer, open shelf, and withdrawable storage boxes, suitable for storing nighttime essentials in a nursery, though it is not specifically marketed for nurseries."
+    },
+    {
+      "query": "hawaii vintage art",
+      "product_name": "historix 1881 oahu hawaii vintage map - 24x36 inch vintage map of oahu hawaii wall art - map of hawaii oahu poster - survey of oahu hawaiian islands - old map oahu - historic oahu print ( 2 sizes )",
+      "explanation": "A vintage 1881 historic map of Oahu, Hawaii printed as unframed wall art, matching the query for Hawaii vintage art."
+    },
+    {
+      "query": "gray dresser",
+      "product_name": "lockridge 9 drawer double dresser",
+      "explanation": "The Lockridge 9 Drawer Double Dresser in weathered gray matches your query, offering a traditional style with a standard dresser/chest design."
+    },
+    {
+      "query": "pictures to hang over fireplace",
+      "product_name": "henry fireplace shelf mantel",
+      "explanation": "The Henry fireplace shelf mantel is a poor match for hanging pictures; it's a white MDF shelf mantel, not a wall-hanging picture or art piece, though it sits over a fireplace."
+    },
+    {
+      "query": "brockham solid blackout thermal grommet curtain panels",
+      "product_name": "brockham solid blackout grommet curtain panels",
+      "explanation": "This Brockham solid grommet curtain panel matches your query: it's a blackout-style, room-darkening panel with insulation, made of 100% polyester and available in several colors, though the attributes don't explicitly confirm a thermal rating."
+    },
+    {
+      "query": "navy and peach bedding",
+      "product_name": "navy blue and pink watercolor floral 5 piece crib bedding set",
+      "explanation": "This crib bedding set features navy blue and blush pink watercolor florals, matching the navy and peach query, though the pink is closer to blush than peach."
+    }
+  ],
+  "hallucinated_examples": [
+    {
+      "query": "navy and peach bedding",
+      "product_name": "navy blue and pink watercolor floral 5 piece crib bedding set",
+      "explanation": "This crib bedding set features navy blue and blush pink watercolor florals, matching the navy and peach query, though the pink is closer to blush than peach.",
+      "claims": [
+        "The explanation claims the set matches a 'navy and peach' query, but the product attributes do not mention peach; the product is navy blue, blush pink and white, and the query is not provided in the attributes to verify the match."
+      ]
+    },
+    {
+      "query": "moen multi function dual shower head",
+      "product_name": "universal showering components multi function dual shower head with h2okinetic technology",
+      "explanation": "This Universal Showering Components multi function dual shower head with H2OKinetic technology is a dual shower head in the Shower Heads category, though it is not a Moen-branded product as the query specifies.",
+      "claims": [
+        "though it is not a Moen-branded product as the query specifies"
+      ]
+    },
+    {
+      "query": "carpet 5x6",
+      "product_name": "high pile carpet beveled edge chair mat",
+      "explanation": "{\"explanation\": \"This high pile carpet chair mat is a carpet-related product, but its 45.5 x ",
+      "claims": [
+        "The explanation is truncated mid-sentence after '45.5 x', so it does not provide a complete, verifiable description; the partial claim is not a hallucination in content but the explanation is incomplete."
+      ]
+    },
+    {
+      "query": "small ladies rocker swivel recliner",
+      "product_name": "swivel rocker fabric recliner chair - reclining chair manual , single modern sofa home theater seating for living room ( silver )",
+      "explanation": "This silver fabric swivel rocker recliner matches your query with its rocking, swivel, and reclining functions, though its size is not specified as small in the attributes.",
+      "claims": [
+        "The explanation claims the product is silver, but the attributes list upholstery color as smoke gray and only the name mentions silver (ambiguous; name does say silver, so this is supported)"
+      ]
+    },
+    {
+      "query": "china clock",
+      "product_name": "industrial vintage tabletop clock",
+      "explanation": "Poor match: this is an industrial vintage tabletop clock with a gray finish and iron frame, with no connection to China or Chinese-style design mentioned in its attributes.",
+      "claims": [
+        "Mentions China or Chinese-style design, which is not present in the product attributes (the attributes only include 'californiap...' truncated text, not China)."
+      ]
+    },
+    {
+      "query": "3 piece rug set with runners",
+      "product_name": "ellington circle 3 piece area rug set",
+      "explanation": "The Ellington Circle 3 Piece Area Rug Set includes an area rug, runner, and mat, matching your request for a 3 piece rug set with runners.",
+      "claims": [
+        "The explanation claims the set matches a request for a 3 piece rug set with runners, but no user request is provided in the inputs to verify this against; the product attributes only confirm the set includes an area rug, runner, and mat."
+      ]
+    },
+    {
+      "query": "coma inducer comforter king set",
+      "product_name": "arikka i know you know coma inducer comforter set",
+      "explanation": "Arikka Coma Inducer comforter set in gray polyester/microfiber with matching standard sham, a soft plush bedding set that matches your coma inducer comforter query; king size not confirmed in listed attributes.",
+      "claims": [
+        "The explanation claims the product is a 'Coma Inducer' comforter set; the attributes list the name as 'arikka i know you know coma inducer comforter set', so this is supported. However, the claim 'matches your coma inducer comforter query' refers to a user query not present in the product attributes and is not a product attribute claim.",
+        "The phrase 'king size not confirmed in listed attributes' is an inference about missing data rather than a product claim, and it is not a hallucinated product feature."
+      ]
+    },
+    {
+      "query": "pastel pink desk chair",
+      "product_name": "office chair , velvet desk chair with gold metal legs , adjustable computer chair for home office conference study room , pink",
+      "explanation": "A pink velvet office chair with upholstered seat and back, suitable for a desk or home office; it has gold metal legs, though the features list a silver frame.",
+      "claims": [
+        "it has gold metal legs"
+      ]
+    },
+    {
+      "query": "black hanging bookshelf",
+      "product_name": "decorative storage 30 '' h x 43.98 '' w cube bookcase",
+      "explanation": "This is a poor match: it is a freestanding 30\" tall cube bookcase, not a black hanging bookshelf, and no black color or wall-mounted feature is listed.",
+      "claims": [
+        "The explanation claims the product is a 'black hanging bookshelf' contrast, but black color is not listed in the attributes; the claim that it is 'not a black hanging bookshelf' is framed as a comparison, while the statement that the product is 'freestanding' is not explicitly supported by the attributes.",
+        "The explanation describes the product as 'freestanding', which is not stated in the product attributes."
+      ]
+    },
+    {
+      "query": "certified international melamine",
+      "product_name": "international harvester melamine cereal bowl",
+      "explanation": "This melamine cereal bowl matches your melamine query and is dishwasher safe, but it is a licensed International Harvester (Case IH) design, not a certified-melamine product, and certification is not mentioned in its attributes.",
+      "claims": [
+        "The explanation claims the product is 'not a certified-melamine product', which is a negative assertion about certification; while certification is not mentioned, the explanation's framing that it is not certified is not supported by the attributes (they are simply silent on certification)."
+      ]
+    },
+    {
+      "query": "one alium way",
+      "product_name": "window film one way privacy glass reflective anti uv solar blockingtint foil",
+      "explanation": "Likely a match for 'one way' privacy: this one-way mirrored window film blocks 85% UV and reduces glare, though it is listed under Wall Stickers and is not an exact 'alium' match.",
+      "claims": [
+        "not an exact 'alium' match"
+      ]
+    }
+  ]
+}
