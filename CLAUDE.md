@@ -158,4 +158,4 @@ Each sprint ends with: passing CI, an updated `results/` file, and a one-paragra
 
 ## Current sprint
 
-**Sprint 4 complete.** Sprints 0–4 done. Next: Sprint 5 (Ship it).
+**Sprint 6 complete.** All sprints done. Final test-set NDCG@10=0.6914 (+5.6% over BM25). Write-up in `docs/writeup.md`.

@@ -1,0 +1,333 @@
+{
+  "split": "test",
+  "num_queries": 72,
+  "overall": {
+    "ndcg@10": 0.654702358820202,
+    "mrr": 0.8163860830527496,
+    "recall@100": 0.36405003699059624
+  },
+  "by_query_class": {
+    "Accent Chests / Cabinets": {
+      "ndcg@10": 0.0,
+      "mrr": 0.09090909090909091,
+      "recall@100": 0.023696682464454975,
+      "count": 1
+    },
+    "Accent Pillows": {
+      "ndcg@10": 0.6930699354227425,
+      "mrr": 1.0,
+      "recall@100": 0.11016971555461563,
+      "count": 2
+    },
+    "Adjustable Beds": {
+      "ndcg@10": 0.8475356877054517,
+      "mrr": 1.0,
+      "recall@100": 0.7222222222222222,
+      "count": 1
+    },
+    "Area Rugs": {
+      "ndcg@10": 0.8679299834074987,
+      "mrr": 1.0,
+      "recall@100": 0.19849726279582394,
+      "count": 2
+    },
+    "Awnings": {
+      "ndcg@10": 0.3510684246681534,
+      "mrr": 0.16666666666666666,
+      "recall@100": 0.8571428571428571,
+      "count": 1
+    },
+    "Bath Accessories": {
+      "ndcg@10": 0.0,
+      "mrr": 0.08333333333333333,
+      "recall@100": 0.06372549019607843,
+      "count": 1
+    },
+    "Bathroom Sink Faucets": {
+      "ndcg@10": 0.8140730213119423,
+      "mrr": 0.75,
+      "recall@100": 0.2651732377538829,
+      "count": 2
+    },
+    "Bathroom Storage": {
+      "ndcg@10": 0.3589542101716347,
+      "mrr": 1.0,
+      "recall@100": 0.15441176470588236,
+      "count": 1
+    },
+    "Bed Frames": {
+      "ndcg@10": 0.38758847196737983,
+      "mrr": 0.3333333333333333,
+      "recall@100": 0.3,
+      "count": 1
+    },
+    "Bedding Sets": {
+      "ndcg@10": 1.0,
+      "mrr": 1.0,
+      "recall@100": 0.4507042253521127,
+      "count": 1
+    },
+    "Beds": {
+      "ndcg@10": 0.6070962526980312,
+      "mrr": 1.0,
+      "recall@100": 0.09018843300115204,
+      "count": 2
+    },
+    "Bird Play Stand & Playcenters": {
+      "ndcg@10": 0.47500997866632116,
+      "mrr": 1.0,
+      "recall@100": 0.6753246753246753,
+      "count": 1
+    },
+    "Boxes, Bins, Baskets, & Buckets": {
+      "ndcg@10": 0.6807351507646947,
+      "mrr": 1.0,
+      "recall@100": 0.432,
+      "count": 1
+    },
+    "Bread & Loaf Pans": {
+      "ndcg@10": 1.0,
+      "mrr": 1.0,
+      "recall@100": 0.92,
+      "count": 1
+    },
+    "Canisters & Jars": {
+      "ndcg@10": 0.8899541168509599,
+      "mrr": 1.0,
+      "recall@100": 0.5271739130434783,
+      "count": 1
+    },
+    "Ceiling Fans": {
+      "ndcg@10": 0.9305687780632227,
+      "mrr": 1.0,
+      "recall@100": 0.8053097345132744,
+      "count": 1
+    },
+    "Chandeliers": {
+      "ndcg@10": 0.6914776597148494,
+      "mrr": 1.0,
+      "recall@100": 0.16666666666666666,
+      "count": 1
+    },
+    "Coffee & Cocktail Tables": {
+      "ndcg@10": 0.7111908832782458,
+      "mrr": 0.8666666666666666,
+      "recall@100": 0.2672522187494308,
+      "count": 5
+    },
+    "Crib Bedding Sets": {
+      "ndcg@10": 0.7461409419938964,
+      "mrr": 1.0,
+      "recall@100": 0.7246376811594203,
+      "count": 1
+    },
+    "Curtains & Drapes": {
+      "ndcg@10": 0.6281460426238844,
+      "mrr": 0.5,
+      "recall@100": 0.26666666666666666,
+      "count": 1
+    },
+    "Decorative Objects": {
+      "ndcg@10": 1.0,
+      "mrr": 1.0,
+      "recall@100": 0.37593984962406013,
+      "count": 1
+    },
+    "Desks": {
+      "ndcg@10": 0.6850076471915068,
+      "mrr": 0.7777777777777778,
+      "recall@100": 0.13875962282170118,
+      "count": 3
+    },
+    "Dining Bowls": {
+      "ndcg@10": 0.26944284609140323,
+      "mrr": 1.0,
+      "recall@100": 0.5950413223140496,
+      "count": 1
+    },
+    "Dining Tables": {
+      "ndcg@10": 0.6272049088258538,
+      "mrr": 1.0,
+      "recall@100": 0.07547169811320754,
+      "count": 1
+    },
+    "Door Knobs": {
+      "ndcg@10": 1.0,
+      "mrr": 1.0,
+      "recall@100": 1.0,
+      "count": 1
+    },
+    "Dressers & Chests": {
+      "ndcg@10": 0.5234079955464123,
+      "mrr": 0.55,
+      "recall@100": 0.33537834448160536,
+      "count": 2
+    },
+    "Espresso Machines": {
+      "ndcg@10": 1.0,
+      "mrr": 1.0,
+      "recall@100": 0.6538461538461539,
+      "count": 1
+    },
+    "Faux Florals": {
+      "ndcg@10": 0.824929887311385,
+      "mrr": 1.0,
+      "recall@100": 0.5433526011560693,
+      "count": 1
+    },
+    "Fencing & Accessories": {
+      "ndcg@10": 0.8263333286520083,
+      "mrr": 1.0,
+      "recall@100": 0.8596491228070176,
+      "count": 1
+    },
+    "Floor & Wall Tile": {
+      "ndcg@10": 1.0,
+      "mrr": 1.0,
+      "recall@100": 0.1,
+      "count": 1
+    },
+    "Flush Mount Lighting": {
+      "ndcg@10": 0.1531682653282168,
+      "mrr": 0.2,
+      "recall@100": 0.033112582781456956,
+      "count": 1
+    },
+    "Free Weights": {
+      "ndcg@10": 0.22009176629808017,
+      "mrr": 1.0,
+      "recall@100": 0.047619047619047616,
+      "count": 1
+    },
+    "Furniture Cushions": {
+      "ndcg@10": 0.7041782653550127,
+      "mrr": 1.0,
+      "recall@100": 0.21490762221538978,
+      "count": 2
+    },
+    "Living Room Sets": {
+      "ndcg@10": 0.0,
+      "mrr": 0.027777777777777776,
+      "recall@100": 0.14285714285714285,
+      "count": 1
+    },
+    "Memo Boards": {
+      "ndcg@10": 1.0,
+      "mrr": 1.0,
+      "recall@100": 0.7830188679245284,
+      "count": 1
+    },
+    "Office Chairs": {
+      "ndcg@10": 0.7704514976870639,
+      "mrr": 1.0,
+      "recall@100": 0.3077552732340247,
+      "count": 3
+    },
+    "Office Storage Cabinets": {
+      "ndcg@10": 0.7181094134431754,
+      "mrr": 1.0,
+      "recall@100": 0.09123418556529225,
+      "count": 2
+    },
+    "Outdoor Wall Decor": {
+      "ndcg@10": 1.0,
+      "mrr": 1.0,
+      "recall@100": 0.26575342465753427,
+      "count": 1
+    },
+    "Patio Dining Sets": {
+      "ndcg@10": 1.0,
+      "mrr": 1.0,
+      "recall@100": 0.4784688995215311,
+      "count": 1
+    },
+    "Patio Rockers & Gliders": {
+      "ndcg@10": 0.9478557351534421,
+      "mrr": 1.0,
+      "recall@100": 0.3894736842105263,
+      "count": 1
+    },
+    "Planters": {
+      "ndcg@10": 1.0,
+      "mrr": 1.0,
+      "recall@100": 0.22112211221122113,
+      "count": 1
+    },
+    "Sheets And Sheet Sets": {
+      "ndcg@10": 0.47204866390662786,
+      "mrr": 1.0,
+      "recall@100": 0.5930028515025225,
+      "count": 2
+    },
+    "Shower Faucets & Systems": {
+      "ndcg@10": 0.7345000466603373,
+      "mrr": 1.0,
+      "recall@100": 0.41935483870967744,
+      "count": 1
+    },
+    "Smoke & CO Detectors": {
+      "ndcg@10": 0.3231779309362347,
+      "mrr": 0.5,
+      "recall@100": 0.5217391304347826,
+      "count": 1
+    },
+    "Sofa & Console Tables": {
+      "ndcg@10": 0.1628726534778902,
+      "mrr": 0.3333333333333333,
+      "recall@100": 0.2084942084942085,
+      "count": 1
+    },
+    "Sofas": {
+      "ndcg@10": 0.06943122193677727,
+      "mrr": 0.5,
+      "recall@100": 0.006756756756756757,
+      "count": 1
+    },
+    "Specialty Serving": {
+      "ndcg@10": 0.07876312977220022,
+      "mrr": 0.1111111111111111,
+      "recall@100": 0.2,
+      "count": 1
+    },
+    "Towel & Robe Hooks": {
+      "ndcg@10": 1.0,
+      "mrr": 1.0,
+      "recall@100": 0.6379310344827587,
+      "count": 1
+    },
+    "Unknown": {
+      "ndcg@10": 0.3753186480260254,
+      "mrr": 0.6666666666666666,
+      "recall@100": 0.5048780487804878,
+      "count": 2
+    },
+    "Vases, Urns, Jars, & Bottles": {
+      "ndcg@10": 0.5559026721867443,
+      "mrr": 0.3333333333333333,
+      "recall@100": 0.9259259259259259,
+      "count": 1
+    },
+    "Wall Art": {
+      "ndcg@10": 0.6666666666666666,
+      "mrr": 0.6666666666666666,
+      "recall@100": 0.40935672514619886,
+      "count": 3
+    },
+    "Wall D\u00e9cor": {
+      "ndcg@10": 0.8849197699716447,
+      "mrr": 1.0,
+      "recall@100": 0.4350282485875706,
+      "count": 1
+    },
+    "Wall Mounted Shelves": {
+      "ndcg@10": 1.0,
+      "mrr": 1.0,
+      "recall@100": 0.49122807017543857,
+      "count": 1
+    }
+  },
+  "latency": {
+    "p50": 0.022348880767822266,
+    "p95": 0.0498051643371582
+  }
+}

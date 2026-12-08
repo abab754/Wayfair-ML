@@ -1,4 +1,5 @@
 import json
+import os
 
 import faiss
 import numpy as np
@@ -10,13 +11,16 @@ from wands.utils.paths import MODEL_DIR, PROCESSED_DIR
 DEFAULT_MODEL = "all-MiniLM-L6-v2"
 INDEX_DIR = MODEL_DIR / "dense_index"
 
+# Force CPU on macOS to avoid MPS crashes
+_DEVICE = "cpu" if os.environ.get("CUDA_VISIBLE_DEVICES") == "" else None
+
 
 class DenseRetriever:
     def __init__(self, model_name=DEFAULT_MODEL):
         df = pd.read_parquet(PROCESSED_DIR / "products.parquet")
         self.product_ids = df["product_id"].tolist()
 
-        self.model = SentenceTransformer(model_name)
+        self.model = SentenceTransformer(model_name, device=_DEVICE or "cpu")
 
         if self._load_cached_index():
             return
@@ -24,7 +28,8 @@ class DenseRetriever:
         texts = df["search_text"].fillna("").tolist()
         print(f"Encoding {len(texts)} products with {model_name}...")
         embeddings = self.model.encode(
-            texts, show_progress_bar=True, batch_size=128, convert_to_numpy=True
+            texts, show_progress_bar=True, batch_size=128,
+            convert_to_numpy=True, device="cpu",
         )
         embeddings = embeddings.astype("float32")
         faiss.normalize_L2(embeddings)
@@ -56,7 +61,7 @@ class DenseRetriever:
         print(f"Saved FAISS index to {INDEX_DIR}")
 
     def search(self, query, k=10):
-        q_vec = self.model.encode([query])
+        q_vec = self.model.encode([query], device="cpu")
         q_vec = np.array(q_vec, dtype="float32")
         faiss.normalize_L2(q_vec)
 
@@ -65,7 +70,7 @@ class DenseRetriever:
 
     def get_scores(self, query, product_ids):
         """Return cosine similarity scores for specific product IDs."""
-        q_vec = self.model.encode([query])
+        q_vec = self.model.encode([query], device="cpu")
         q_vec = np.array(q_vec, dtype="float32")
         faiss.normalize_L2(q_vec)
 
