@@ -1,11 +1,8 @@
 """Build feature vectors for (query, product) pairs for the LTR reranker."""
 
-from pathlib import Path
-
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[3]
-PROCESSED_DIR = ROOT / "data" / "processed"
+from wands.utils.paths import PROCESSED_DIR
 
 FEATURE_NAMES = [
     "bm25_score",

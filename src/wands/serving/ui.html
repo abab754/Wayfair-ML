@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WANDS Search Engine</title>
+<style>
+  :root {
+    --bg: #fff;
+    --fg: #1a1a2e;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --accent: #7c3aed;
+    --accent-light: #ede9fe;
+    --card-bg: #f8fafc;
+    --tag-bg: #e2e8f0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f172a;
+      --fg: #e2e8f0;
+      --muted: #94a3b8;
+      --border: #334155;
+      --accent: #a78bfa;
+      --accent-light: #1e1b4b;
+      --card-bg: #1e293b;
+      --tag-bg: #334155;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 24px 16px;
+  }
+  h1 { font-size: 1.5rem; margin-bottom: 4px; }
+  .subtitle { color: var(--muted); font-size: 0.875rem; margin-bottom: 24px; }
+  .search-box {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .search-box input {
+    flex: 1;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+    background: var(--bg);
+    color: var(--fg);
+    outline: none;
+  }
+  .search-box input:focus { border-color: var(--accent); }
+  .search-box button {
+    padding: 10px 20px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  .search-box button:hover { opacity: 0.9; }
+  .options {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 20px;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  .options label { cursor: pointer; display: flex; align-items: center; gap: 4px; }
+  .meta {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .constraints {
+    background: var(--accent-light);
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin-bottom: 16px;
+    font-size: 0.8rem;
+  }
+  .constraints strong { color: var(--accent); }
+  .result {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 10px;
+    background: var(--card-bg);
+  }
+  .result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 6px;
+  }
+  .result-name { font-weight: 600; font-size: 1rem; }
+  .result-score {
+    font-size: 0.75rem;
+    background: var(--tag-bg);
+    padding: 2px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .result-class { font-size: 0.8rem; color: var(--muted); }
+  .result-category { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+  .result-explanation {
+    font-size: 0.8rem;
+    font-style: italic;
+    color: var(--accent);
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid var(--border);
+  }
+  .empty { text-align: center; color: var(--muted); padding: 40px 0; }
+  .loading { text-align: center; color: var(--muted); padding: 20px 0; }
+  .error { color: #ef4444; text-align: center; padding: 20px 0; }
+  .examples { font-size: 0.8rem; color: var(--muted); margin-bottom: 20px; }
+  .examples span {
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    margin-right: 12px;
+  }
+  .examples span:hover { color: var(--accent); }
+</style>
+</head>
+<body>
+  <h1>WANDS Search Engine</h1>
+  <p class="subtitle">Wayfair product search with hybrid retrieval, LTR reranking, and LLM query understanding</p>
+
+  <div class="search-box">
+    <input type="text" id="query" placeholder="Search for furniture..." autofocus>
+    <button onclick="doSearch()">Search</button>
+  </div>
+  <div class="options">
+    <label><input type="checkbox" id="explain"> Show explanations</label>
+    <label>Results: <select id="numResults">
+      <option value="5">5</option>
+      <option value="10" selected>10</option>
+      <option value="25">25</option>
+    </select></label>
+  </div>
+  <div class="examples">
+    Try:
+    <span onclick="tryQuery('desk lamp')">desk lamp</span>
+    <span onclick="tryQuery('modern office chair under $300')">modern office chair under $300</span>
+    <span onclick="tryQuery('something cozy for a small reading nook')">something cozy for a reading nook</span>
+    <span onclick="tryQuery('rustic farmhouse dining table')">rustic farmhouse dining table</span>
+  </div>
+
+  <div id="results"><p class="empty">Enter a query to search ~43K Wayfair products</p></div>
+
+<script>
+  const input = document.getElementById('query');
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(); });
+
+  function tryQuery(q) {
+    input.value = q;
+    doSearch();
+  }
+
+  async function doSearch() {
+    const q = input.value.trim();
+    if (!q) return;
+    const k = document.getElementById('numResults').value;
+    const explain = document.getElementById('explain').checked;
+    const container = document.getElementById('results');
+    container.innerHTML = '<p class="loading">Searching...</p>';
+
+    try {
+      const params = new URLSearchParams({ q, k, explain });
+      const res = await fetch('/search?' + params);
+      if (!res.ok) throw new Error('Search failed: ' + res.status);
+      const data = await res.json();
+      render(data);
+    } catch (err) {
+      container.innerHTML = '<p class="error">' + err.message + '</p>';
+    }
+  }
+
+  function render(data) {
+    const container = document.getElementById('results');
+    let html = '<p class="meta">' + data.num_results + ' results in ' + data.latency_ms + 'ms</p>';
+
+    if (data.parsed_constraints) {
+      const c = data.parsed_constraints;
+      const parts = Object.entries(c).filter(([_, v]) => v).map(([k, v]) => '<strong>' + k + ':</strong> ' + v);
+      if (parts.length) html += '<div class="constraints">Parsed: ' + parts.join(' &middot; ') + '</div>';
+    }
+
+    if (!data.results.length) {
+      html += '<p class="empty">No results found</p>';
+    }
+
+    for (const r of data.results) {
+      html += '<div class="result">';
+      html += '<div class="result-header">';
+      html += '<span class="result-name">' + esc(r.product_name) + '</span>';
+      html += '<span class="result-score">score: ' + r.score + '</span>';
+      html += '</div>';
+      html += '<div class="result-class">' + esc(r.product_class) + '</div>';
+      if (r.category) html += '<div class="result-category">' + esc(r.category) + '</div>';
+      if (r.explanation) html += '<div class="result-explanation">' + esc(r.explanation) + '</div>';
+      html += '</div>';
+    }
+
+    container.innerHTML = html;
+  }
+
+  function esc(s) {
+    if (!s) return '';
+    const d = document.createElement('div');
+    d.textContent = s;
+    return d.innerHTML;
+  }
+</script>
+</body>
+</html>

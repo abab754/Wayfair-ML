@@ -1,16 +1,13 @@
 """LLM-enhanced search pipeline: LTR reranker + constraint boosting from parsed queries."""
 
 import re
-from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 from wands.llm.query_parser import QueryParser
 from wands.llm.router import is_hard_query
-
-ROOT = Path(__file__).resolve().parents[3]
-PROCESSED_DIR = ROOT / "data" / "processed"
+from wands.utils.paths import PROCESSED_DIR
 
 
 class LLMPipeline:

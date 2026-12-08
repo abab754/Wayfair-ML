@@ -1,10 +1,7 @@
-from pathlib import Path
-
 import pandas as pd
 from rank_bm25 import BM25Okapi
 
-ROOT = Path(__file__).resolve().parents[3]
-PROCESSED_DIR = ROOT / "data" / "processed"
+from wands.utils.paths import PROCESSED_DIR
 
 
 class BM25Retriever:

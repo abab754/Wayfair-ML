@@ -15,18 +15,16 @@ Usage:
 """
 
 import json
-from pathlib import Path
 
 import lightgbm as lgb
 import pandas as pd
 
 from wands.eval.metrics import RELEVANCE
 from wands.rerank.features import FEATURE_NAMES
+from wands.utils.paths import MODEL_DIR, PROCESSED_DIR, ROOT
 
-ROOT = Path(__file__).resolve().parents[3]
-PROCESSED_DIR = ROOT / "data" / "processed"
-MODEL_DIR = ROOT / "models" / "ltr"
-CACHE_DIR = ROOT / "data" / "processed" / "ltr_cache"
+LTR_MODEL_DIR = MODEL_DIR / "ltr"
+CACHE_DIR = PROCESSED_DIR / "ltr_cache"
 
 
 def load_split_data(split):
@@ -291,8 +289,8 @@ def train():
     )
 
     # Save model
-    MODEL_DIR.mkdir(parents=True, exist_ok=True)
-    model_path = MODEL_DIR / "lambdamart.txt"
+    LTR_MODEL_DIR.mkdir(parents=True, exist_ok=True)
+    model_path = LTR_MODEL_DIR / "lambdamart.txt"
     model.save_model(str(model_path))
     print(f"\nModel saved to {model_path}")
 

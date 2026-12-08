@@ -22,7 +22,8 @@ eval:
 	python -c "from wands.retrieval.bm25 import BM25Retriever; from wands.eval.runner import evaluate, save_results; r = BM25Retriever(); res = evaluate(r); res['model']='bm25'; save_results(res, 'sprint1_bm25')"
 
 serve:
-	@echo "TODO: run FastAPI locally"
+	uv run uvicorn wands.serving.app:app --reload --port 8000
 
 docker:
-	@echo "TODO: build + run container"
+	docker build -t wands-search .
+	docker run -p 8080:8080 --env-file .env wands-search
