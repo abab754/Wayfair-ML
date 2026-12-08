@@ -6,7 +6,18 @@ Search relevance system built on [Wayfair's WANDS dataset](https://github.com/wa
 
 **URL:** https://wands-search-356824442623.us-central1.run.app
 
-## Results (val split, 72 queries)
+## Results
+
+### Final Test Set (72 queries, run once)
+
+| Pipeline | NDCG@10 | MRR | Recall@100 |
+|---|---|---|---|
+| BM25 (baseline) | 0.6547 | 0.8164 | 0.3641 |
+| **Full pipeline** | **0.6914** | **0.8629** | **0.3373** |
+
+**+5.6% NDCG@10 over BM25 on held-out test queries.**
+
+### Validation Set (72 queries, used for development)
 
 | Pipeline Stage | NDCG@10 | MRR | Recall@100 | vs BM25 |
 |---|---|---|---|---|
@@ -14,25 +25,26 @@ Search relevance system built on [Wayfair's WANDS dataset](https://github.com/wa
 | Dense zero-shot (MiniLM-L6-v2) | 0.5943 | 0.7997 | 0.2735 | -2.5% |
 | Hybrid RRF (BM25 + dense) | 0.6709 | 0.8379 | 0.3152 | +10.0% |
 | Hybrid + LambdaMART reranker | 0.7233 | 0.8417 | 0.8017 | +18.6% |
-| **Full pipeline (+ LLM all queries)** | **0.7359** | **0.8486** | **0.8092** | **+20.7%** |
+| **Full pipeline (+ LLM)** | **0.7359** | **0.8486** | 0.8092 | **+20.7%** |
 
-### Deployed service latency (Cloud Run, 2 vCPU / 4GB)
+### Deployed Latency (Cloud Run, 2 vCPU / 4GB)
 
 | Metric | Value |
 |---|---|
-| p50 | 1,614ms |
-| p95 | 4,856ms |
-| Requests tested | 30/30 success |
+| p50 | 496ms |
+| p95 | 2,322ms |
 
-High p95 is dominated by LLM parser calls on "hard" queries. Simple queries run in ~400-550ms.
+### Where It Still Fails
 
-### Key findings
+| Failure Cause | Count (top 20) | Avg NDCG |
+|---|---|---|
+| Brand/model name gaps | 5 | 0.17 |
+| Ambiguous/vague queries | 4 | 0.08 |
+| Specific attribute combos | 6 | 0.24 |
+| Cross-category queries | 3 | 0.38 |
+| Near-synonym mismatch | 2 | 0.47 |
 
-- **BM25 is a strong baseline** — keyword matching works well for product-type queries.
-- **Hybrid RRF** combines BM25 keyword precision with dense semantic understanding (+10% NDCG).
-- **LambdaMART reranker** is the biggest single-stage lift (+18.6% NDCG). Product name overlap is the dominant feature.
-- **LLM constraint parsing** helps most on hard queries (style, price, room-based). Router sends only 33% of queries to Claude, keeping cost at ~$0.08/1K queries.
-- **Fine-tuning degraded the dense model** with only 336 training queries — documented as honest result.
+Full error analysis and business framing in [docs/writeup.md](docs/writeup.md).
 
 ## Architecture
 
@@ -100,11 +112,6 @@ gcloud run deploy wands-search \
   --min-instances 1
 ```
 
-Key flags:
-- `--no-cpu-throttling`: background model loading thread needs CPU between requests
-- `--min-instances 1`: keeps one instance warm (models take ~60s to load)
-- `--cpu-boost`: faster startup CPU allocation
-
 ## Project structure
 
 ```
@@ -121,7 +128,7 @@ scripts/      # load_test.py
 results/      # experiment result JSONs
 sql/          # BigQuery analysis queries
 notebooks/    # EDA
-docs/         # decisions, progress notes
+docs/         # decisions, progress notes, writeup
 ```
 
 ## LLM cost

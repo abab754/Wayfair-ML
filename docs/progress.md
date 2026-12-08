@@ -99,20 +99,16 @@ Both parser and explainer use in-memory caches keyed on (query) and (query, prod
 
 ## Sprint 5 — Ship it
 
-Deployed the full search pipeline as a FastAPI service on GCP Cloud Run. The `/search` endpoint runs the complete pipeline: hybrid retrieval (BM25 + dense) → LambdaMART reranking → LLM constraint boosting (for hard queries) → results with optional explanations. A simple HTML search UI is served at `/` with dark/light mode, example queries, and expandable explanations.
+Deployed the full search pipeline as a FastAPI service on GCP Cloud Run with a simple HTML search UI. Pre-computed FAISS index (63MB) reduces cold start from ~2 hours to ~10 seconds. CI eval gate tests assert NDCG@10 ≥ 0.70 and MRR ≥ 0.80. Load test: p50=1,614ms, p95=4,856ms, 30/30 success, 0 errors. High p95 dominated by LLM parser API calls on hard queries.
 
-Key deployment challenges solved: (1) created a shared `wands.utils.paths` module with `APP_ROOT` env var support so path resolution works both in source tree and when installed as a pip package in a Docker container; (2) pre-computed and cached the FAISS index (63MB) to avoid re-encoding 43K products at startup (~2 hours on Cloud Run CPU → ~10 seconds loading from disk); (3) used `--no-cpu-throttling` so the background model loading thread gets CPU between requests; (4) background thread loading with lifespan context manager so health checks pass during model initialization.
+**Surprise:** Cloud Run's default CPU allocation only gives CPU during active request handling — a background model loading thread gets zero CPU between requests and appears to hang forever. The `--no-cpu-throttling` flag was essential.
 
-Load test results (30 requests, 0 errors):
+## Sprint 6 — Analysis, business framing, write-up
 
-| Metric | Value |
-|---|---|
-| p50 | 1,614ms |
-| p95 | 4,856ms |
-| p99 | 5,352ms |
-| Min | 308ms |
-| Max | 5,352ms |
+Ran final test-set evaluation (72 queries, one-time): full pipeline NDCG@10=0.6914, MRR=0.8629 (+5.6% NDCG over BM25 baseline of 0.6547). The test-set lift is smaller than val (+20.7%) because the test split has a stronger BM25 baseline and the LTR/LLM parameters were tuned on val.
 
-Simple queries (e.g., "outdoor rug", "standing desk") run in 300-550ms. High-latency queries are dominated by LLM parser API calls for hard queries like "modern office chair under $300" (3-5s). CI eval gate tests assert NDCG@10 ≥ 0.70 and MRR ≥ 0.80.
+Error analysis of the 20 worst failures revealed 5 root causes: brand/model name gaps (5 queries, avg NDCG=0.17), ambiguous/vague queries (4, avg 0.08), specific attribute combinations (6, avg 0.24), cross-category queries (3, avg 0.38), and near-synonym mismatches (2, avg 0.47). The biggest improvement opportunity is a brand/model lookup table, which would address the most common failure mode.
 
-**Surprise:** Cloud Run's default CPU allocation mode only gives CPU during active request handling. A background model loading thread gets zero CPU between requests and appears to hang forever — the first `print()` statement never executes. The `--no-cpu-throttling` flag (always-on CPU) was essential. Also, pre-building the FAISS index was critical: encoding 43K products through a sentence transformer on a 2-vCPU Cloud Run instance would have taken ~2 hours per cold start.
+Business framing (with stated assumptions): +5.6% NDCG on 330K daily hard queries → estimated ~277 additional conversions/day → ~$25M/year at Wayfair's $250 AOV. Serving cost: ~$29K/year. Full write-up in `docs/writeup.md`.
+
+**Surprise:** The val-to-test gap (+20.7% vs +5.6%) is a good reminder that val-set improvements don't always transfer proportionally. The test BM25 baseline was 7% higher than val (0.6547 vs 0.6098), suggesting the test queries are more keyword-friendly, leaving less room for the pipeline to improve.

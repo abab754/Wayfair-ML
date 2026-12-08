@@ -1,0 +1,506 @@
+[
+  {
+    "query_id": 3,
+    "query_class": "Accent Pillows",
+    "ndcg@10": 0.3589542101716347,
+    "mrr": 1.0,
+    "recall@100": 0.01683937823834197
+  },
+  {
+    "query_id": 12,
+    "query_class": "Wall D\u00e9cor",
+    "ndcg@10": 0.8424187247615081,
+    "mrr": 1.0,
+    "recall@100": 0.20903954802259886
+  },
+  {
+    "query_id": 13,
+    "query_class": "Fencing & Accessories",
+    "ndcg@10": 0.7788065869851872,
+    "mrr": 1.0,
+    "recall@100": 0.7543859649122807
+  },
+  {
+    "query_id": 15,
+    "query_class": "Dressers & Chests",
+    "ndcg@10": 0.8380432801556406,
+    "mrr": 1.0,
+    "recall@100": 0.1254180602006689
+  },
+  {
+    "query_id": 16,
+    "query_class": "Furniture Cushions",
+    "ndcg@10": 0.0,
+    "mrr": 0.06666666666666667,
+    "recall@100": 0.12030075187969924
+  },
+  {
+    "query_id": 22,
+    "query_class": "Accent Pillows",
+    "ndcg@10": 0.4959750335189801,
+    "mrr": 1.0,
+    "recall@100": 0.11224489795918367
+  },
+  {
+    "query_id": 40,
+    "query_class": "Office Chairs",
+    "ndcg@10": 0.6120027807575877,
+    "mrr": 1.0,
+    "recall@100": 0.39634146341463417
+  },
+  {
+    "query_id": 44,
+    "query_class": "Shower Faucets & Systems",
+    "ndcg@10": 0.8150213405723072,
+    "mrr": 1.0,
+    "recall@100": 0.391705069124424
+  },
+  {
+    "query_id": 47,
+    "query_class": "Bread & Loaf Pans",
+    "ndcg@10": 0.9305687780632227,
+    "mrr": 1.0,
+    "recall@100": 0.8
+  },
+  {
+    "query_id": 49,
+    "query_class": "Towel & Robe Hooks",
+    "ndcg@10": 0.8899541168509599,
+    "mrr": 1.0,
+    "recall@100": 0.7586206896551724
+  },
+  {
+    "query_id": 52,
+    "query_class": "Coffee & Cocktail Tables",
+    "ndcg@10": 1.0,
+    "mrr": 1.0,
+    "recall@100": 0.0676056338028169
+  },
+  {
+    "query_id": 57,
+    "query_class": "Patio Rockers & Gliders",
+    "ndcg@10": 0.9999999999999999,
+    "mrr": 1.0,
+    "recall@100": 0.20526315789473684
+  },
+  {
+    "query_id": 63,
+    "query_class": "Memo Boards",
+    "ndcg@10": 0.94497705842548,
+    "mrr": 1.0,
+    "recall@100": 0.5188679245283019
+  },
+  {
+    "query_id": 71,
+    "query_class": "Crib Bedding Sets",
+    "ndcg@10": 0.6656196480819264,
+    "mrr": 1.0,
+    "recall@100": 0.41304347826086957
+  },
+  {
+    "query_id": 79,
+    "query_class": "Awnings",
+    "ndcg@10": 0.7799082337019199,
+    "mrr": 0.5,
+    "recall@100": 0.8857142857142857
+  },
+  {
+    "query_id": 81,
+    "query_class": "Desks",
+    "ndcg@10": 0.04739418218477539,
+    "mrr": 0.25,
+    "recall@100": 0.0273972602739726
+  },
+  {
+    "query_id": 98,
+    "query_class": "Ceiling Fans",
+    "ndcg@10": 1.0,
+    "mrr": 1.0,
+    "recall@100": 0.831858407079646
+  },
+  {
+    "query_id": 101,
+    "query_class": "Sofa & Console Tables",
+    "ndcg@10": 0.46762242097195617,
+    "mrr": 1.0,
+    "recall@100": 0.13127413127413126
+  },
+  {
+    "query_id": 110,
+    "query_class": "Office Chairs",
+    "ndcg@10": 1.0,
+    "mrr": 1.0,
+    "recall@100": 0.2507204610951009
+  },
+  {
+    "query_id": 111,
+    "query_class": "Bathroom Sink Faucets",
+    "ndcg@10": 0.6163668470816234,
+    "mrr": 0.5,
+    "recall@100": 0.25161290322580643
+  },
+  {
+    "query_id": 112,
+    "query_class": "Decorative Objects",
+    "ndcg@10": 1.0,
+    "mrr": 1.0,
+    "recall@100": 0.37593984962406013
+  },
+  {
+    "query_id": 114,
+    "query_class": "Beds",
+    "ndcg@10": 0.8305593524776861,
+    "mrr": 1.0,
+    "recall@100": 0.05207485760781123
+  },
+  {
+    "query_id": 119,
+    "query_class": "Outdoor Wall Decor",
+    "ndcg@10": 0.9681896059005243,
+    "mrr": 1.0,
+    "recall@100": 0.273972602739726
+  },
+  {
+    "query_id": 125,
+    "query_class": "Bed Frames",
+    "ndcg@10": 0.8371701789032866,
+    "mrr": 1.0,
+    "recall@100": 0.156
+  },
+  {
+    "query_id": 135,
+    "query_class": "Sofas",
+    "ndcg@10": 0.04257155882081049,
+    "mrr": 0.2,
+    "recall@100": 0.013513513513513514
+  },
+  {
+    "query_id": 140,
+    "query_class": "Boxes, Bins, Baskets, & Buckets",
+    "ndcg@10": 0.6807351507646947,
+    "mrr": 1.0,
+    "recall@100": 0.536
+  },
+  {
+    "query_id": 142,
+    "query_class": "Specialty Serving",
+    "ndcg@10": 0.3319715447799504,
+    "mrr": 1.0,
+    "recall@100": 0.18666666666666668
+  },
+  {
+    "query_id": 150,
+    "query_class": "Free Weights",
+    "ndcg@10": 0.7058075148678526,
+    "mrr": 1.0,
+    "recall@100": 0.7619047619047619
+  },
+  {
+    "query_id": 173,
+    "query_class": "Bath Accessories",
+    "ndcg@10": 0.23556615495358743,
+    "mrr": 0.3333333333333333,
+    "recall@100": 0.0784313725490196
+  },
+  {
+    "query_id": 175,
+    "query_class": "Planters",
+    "ndcg@10": 1.0,
+    "mrr": 1.0,
+    "recall@100": 0.28052805280528054
+  },
+  {
+    "query_id": 177,
+    "query_class": "Office Storage Cabinets",
+    "ndcg@10": 0.8582425318466904,
+    "mrr": 1.0,
+    "recall@100": 0.1989389920424403
+  },
+  {
+    "query_id": 184,
+    "query_class": "Canisters & Jars",
+    "ndcg@10": 0.9526058178152246,
+    "mrr": 1.0,
+    "recall@100": 0.5380434782608695
+  },
+  {
+    "query_id": 186,
+    "query_class": "Office Storage Cabinets",
+    "ndcg@10": 0.7577532773459181,
+    "mrr": 1.0,
+    "recall@100": 0.11780104712041885
+  },
+  {
+    "query_id": 196,
+    "query_class": "Dressers & Chests",
+    "ndcg@10": 1.0,
+    "mrr": 1.0,
+    "recall@100": 0.35
+  },
+  {
+    "query_id": 197,
+    "query_class": "Unknown",
+    "ndcg@10": 0.7542686714597936,
+    "mrr": 1.0,
+    "recall@100": 0.5365853658536586
+  },
+  {
+    "query_id": 218,
+    "query_class": "Unknown",
+    "ndcg@10": 0.6581810421830975,
+    "mrr": 1.0,
+    "recall@100": 0.36923076923076925
+  },
+  {
+    "query_id": 220,
+    "query_class": "Sheets And Sheet Sets",
+    "ndcg@10": 0.6827919354084201,
+    "mrr": 1.0,
+    "recall@100": 0.711340206185567
+  },
+  {
+    "query_id": 233,
+    "query_class": "Flush Mount Lighting",
+    "ndcg@10": 0.218676239575155,
+    "mrr": 1.0,
+    "recall@100": 0.033112582781456956
+  },
+  {
+    "query_id": 239,
+    "query_class": "Bathroom Sink Faucets",
+    "ndcg@10": 0.725452110735279,
+    "mrr": 1.0,
+    "recall@100": 0.2814814814814815
+  },
+  {
+    "query_id": 262,
+    "query_class": "Bathroom Storage",
+    "ndcg@10": 0.7487671171179182,
+    "mrr": 1.0,
+    "recall@100": 0.08823529411764706
+  },
+  {
+    "query_id": 278,
+    "query_class": "Bird Play Stand & Playcenters",
+    "ndcg@10": 0.34191746474644374,
+    "mrr": 0.5,
+    "recall@100": 0.6753246753246753
+  },
+  {
+    "query_id": 283,
+    "query_class": "Dining Tables",
+    "ndcg@10": 0.6789724374021189,
+    "mrr": 1.0,
+    "recall@100": 0.07547169811320754
+  },
+  {
+    "query_id": 286,
+    "query_class": "Wall Mounted Shelves",
+    "ndcg@10": 1.0,
+    "mrr": 1.0,
+    "recall@100": 0.3567251461988304
+  },
+  {
+    "query_id": 291,
+    "query_class": "Accent Chests / Cabinets",
+    "ndcg@10": 0.31468224072929146,
+    "mrr": 1.0,
+    "recall@100": 0.11374407582938388
+  },
+  {
+    "query_id": 300,
+    "query_class": "Area Rugs",
+    "ndcg@10": 0.8056109294744229,
+    "mrr": 1.0,
+    "recall@100": 0.08723021582733813
+  },
+  {
+    "query_id": 306,
+    "query_class": "Adjustable Beds",
+    "ndcg@10": 1.0,
+    "mrr": 1.0,
+    "recall@100": 0.5777777777777777
+  },
+  {
+    "query_id": 307,
+    "query_class": "Faux Florals",
+    "ndcg@10": 0.8958325865764261,
+    "mrr": 1.0,
+    "recall@100": 0.4624277456647399
+  },
+  {
+    "query_id": 313,
+    "query_class": "Coffee & Cocktail Tables",
+    "ndcg@10": 0.0,
+    "mrr": 0.07692307692307693,
+    "recall@100": 0.6027397260273972
+  },
+  {
+    "query_id": 314,
+    "query_class": "Sheets And Sheet Sets",
+    "ndcg@10": 0.5,
+    "mrr": 1.0,
+    "recall@100": 0.3617021276595745
+  },
+  {
+    "query_id": 321,
+    "query_class": "Area Rugs",
+    "ndcg@10": 0.9999999999999999,
+    "mrr": 1.0,
+    "recall@100": 0.1750841750841751
+  },
+  {
+    "query_id": 326,
+    "query_class": "Desks",
+    "ndcg@10": 0.9999999999999999,
+    "mrr": 1.0,
+    "recall@100": 0.24734982332155478
+  },
+  {
+    "query_id": 332,
+    "query_class": "Coffee & Cocktail Tables",
+    "ndcg@10": 0.9999999999999999,
+    "mrr": 1.0,
+    "recall@100": 0.0711743772241993
+  },
+  {
+    "query_id": 337,
+    "query_class": "Dining Bowls",
+    "ndcg@10": 0.5189407474694455,
+    "mrr": 1.0,
+    "recall@100": 0.23140495867768596
+  },
+  {
+    "query_id": 352,
+    "query_class": "Wall Art",
+    "ndcg@10": 1.0,
+    "mrr": 1.0,
+    "recall@100": 1.0
+  },
+  {
+    "query_id": 363,
+    "query_class": "Coffee & Cocktail Tables",
+    "ndcg@10": 0.8196104814592203,
+    "mrr": 1.0,
+    "recall@100": 0.06884057971014493
+  },
+  {
+    "query_id": 365,
+    "query_class": "Smoke & CO Detectors",
+    "ndcg@10": 0.6145366224829537,
+    "mrr": 1.0,
+    "recall@100": 1.0
+  },
+  {
+    "query_id": 372,
+    "query_class": "Door Knobs",
+    "ndcg@10": 0.06012983951359322,
+    "mrr": 0.14285714285714285,
+    "recall@100": 0.9791666666666666
+  },
+  {
+    "query_id": 379,
+    "query_class": "Bedding Sets",
+    "ndcg@10": 1.0,
+    "mrr": 1.0,
+    "recall@100": 0.4788732394366197
+  },
+  {
+    "query_id": 383,
+    "query_class": "Wall Art",
+    "ndcg@10": 0.0,
+    "mrr": 0.0,
+    "recall@100": 0.0
+  },
+  {
+    "query_id": 385,
+    "query_class": "Vases, Urns, Jars, & Bottles",
+    "ndcg@10": 0.0,
+    "mrr": 0.08333333333333333,
+    "recall@100": 0.9259259259259259
+  },
+  {
+    "query_id": 394,
+    "query_class": "Coffee & Cocktail Tables",
+    "ndcg@10": 0.43810818083050457,
+    "mrr": 1.0,
+    "recall@100": 0.11650485436893204
+  },
+  {
+    "query_id": 396,
+    "query_class": "Chandeliers",
+    "ndcg@10": 0.9999999999999999,
+    "mrr": 1.0,
+    "recall@100": 0.09090909090909091
+  },
+  {
+    "query_id": 418,
+    "query_class": "Desks",
+    "ndcg@10": 1.0,
+    "mrr": 1.0,
+    "recall@100": 0.09819639278557114
+  },
+  {
+    "query_id": 419,
+    "query_class": "Living Room Sets",
+    "ndcg@10": 0.07336392209936005,
+    "mrr": 0.14285714285714285,
+    "recall@100": 0.14285714285714285
+  },
+  {
+    "query_id": 420,
+    "query_class": "Floor & Wall Tile",
+    "ndcg@10": 0.7008024665128751,
+    "mrr": 1.0,
+    "recall@100": 0.10101010101010101
+  },
+  {
+    "query_id": 451,
+    "query_class": "Beds",
+    "ndcg@10": 0.2520649403266671,
+    "mrr": 0.3333333333333333,
+    "recall@100": 0.04950495049504951
+  },
+  {
+    "query_id": 463,
+    "query_class": "Patio Dining Sets",
+    "ndcg@10": 1.0,
+    "mrr": 1.0,
+    "recall@100": 0.41626794258373206
+  },
+  {
+    "query_id": 467,
+    "query_class": "Curtains & Drapes",
+    "ndcg@10": 0.9363792118010483,
+    "mrr": 1.0,
+    "recall@100": 0.25333333333333335
+  },
+  {
+    "query_id": 470,
+    "query_class": "Wall Art",
+    "ndcg@10": 1.0,
+    "mrr": 1.0,
+    "recall@100": 0.19298245614035087
+  },
+  {
+    "query_id": 473,
+    "query_class": "Furniture Cushions",
+    "ndcg@10": 0.933745776545611,
+    "mrr": 1.0,
+    "recall@100": 0.1524163568773234
+  },
+  {
+    "query_id": 478,
+    "query_class": "Office Chairs",
+    "ndcg@10": 0.8196104814592203,
+    "mrr": 1.0,
+    "recall@100": 0.12441314553990611
+  },
+  {
+    "query_id": 484,
+    "query_class": "Espresso Machines",
+    "ndcg@10": 1.0,
+    "mrr": 1.0,
+    "recall@100": 0.8461538461538461
+  }
+]
