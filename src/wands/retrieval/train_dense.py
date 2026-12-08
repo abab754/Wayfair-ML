@@ -2,7 +2,6 @@
 
 import json
 import random
-from pathlib import Path
 
 import pandas as pd
 from sentence_transformers import InputExample, SentenceTransformer, losses
@@ -10,10 +9,10 @@ from sentence_transformers.evaluation import TripletEvaluator
 from torch.utils.data import DataLoader
 
 from wands.retrieval.bm25 import BM25Retriever
+from wands.utils.paths import MODEL_DIR as _MODEL_DIR
+from wands.utils.paths import PROCESSED_DIR
 
-ROOT = Path(__file__).resolve().parents[3]
-PROCESSED_DIR = ROOT / "data" / "processed"
-MODEL_DIR = ROOT / "models" / "dense_finetuned"
+DENSE_MODEL_DIR = _MODEL_DIR / "dense_finetuned"
 
 BASE_MODEL = "all-MiniLM-L6-v2"
 SEED = 42
@@ -126,11 +125,11 @@ def main():
         evaluator=evaluator,
         epochs=EPOCHS,
         warmup_steps=int(len(train_dataloader) * 0.1),
-        output_path=str(MODEL_DIR),
+        output_path=str(DENSE_MODEL_DIR),
         show_progress_bar=True,
     )
 
-    print(f"Model saved to {MODEL_DIR}")
+    print(f"Model saved to {DENSE_MODEL_DIR}")
 
 
 if __name__ == "__main__":

@@ -13,6 +13,9 @@ dependencies = [
     "faiss-cpu>=1.7,<1.16",
     "lightgbm>=4.0",
     "anthropic>=2.17.0",
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.29",
+    "python-dotenv>=1.0",
 ]
 
 [project.optional-dependencies]
@@ -27,6 +30,7 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/wands"]
+artifacts = ["src/wands/serving/ui.html"]
 
 [tool.ruff]
 target-version = "py312"

@@ -96,3 +96,23 @@ Using Haiku 5.5 at $0.10/$0.50 per MTok with effort=low keeps costs extremely lo
 Both parser and explainer use in-memory caches keyed on (query) and (query, product_id) respectively. Repeated identical queries return instantly with zero API cost. For production, this would be replaced with Redis or similar.
 
 **Surprise:** The LLM helps even on "easy" queries. Applying constraint parsing universally gives a +2.0% NDCG lift on easy queries. The router's value is primarily cost savings, not quality improvement. The structured output format with JSON schema guarantees well-formed responses, but occasional parse failures still occur (~2% of calls) and need graceful fallback. Hallucination rate is higher than expected at 15.3%, but most flags are false positives from the strict checker rather than actual fabricated claims.
+
+## Sprint 5 — Ship it
+
+Deployed the full search pipeline as a FastAPI service on GCP Cloud Run. The `/search` endpoint runs the complete pipeline: hybrid retrieval (BM25 + dense) → LambdaMART reranking → LLM constraint boosting (for hard queries) → results with optional explanations. A simple HTML search UI is served at `/` with dark/light mode, example queries, and expandable explanations.
+
+Key deployment challenges solved: (1) created a shared `wands.utils.paths` module with `APP_ROOT` env var support so path resolution works both in source tree and when installed as a pip package in a Docker container; (2) pre-computed and cached the FAISS index (63MB) to avoid re-encoding 43K products at startup (~2 hours on Cloud Run CPU → ~10 seconds loading from disk); (3) used `--no-cpu-throttling` so the background model loading thread gets CPU between requests; (4) background thread loading with lifespan context manager so health checks pass during model initialization.
+
+Load test results (30 requests, 0 errors):
+
+| Metric | Value |
+|---|---|
+| p50 | 1,614ms |
+| p95 | 4,856ms |
+| p99 | 5,352ms |
+| Min | 308ms |
+| Max | 5,352ms |
+
+Simple queries (e.g., "outdoor rug", "standing desk") run in 300-550ms. High-latency queries are dominated by LLM parser API calls for hard queries like "modern office chair under $300" (3-5s). CI eval gate tests assert NDCG@10 ≥ 0.70 and MRR ≥ 0.80.
+
+**Surprise:** Cloud Run's default CPU allocation mode only gives CPU during active request handling. A background model loading thread gets zero CPU between requests and appears to hang forever — the first `print()` statement never executes. The `--no-cpu-throttling` flag (always-on CPU) was essential. Also, pre-building the FAISS index was critical: encoding 43K products through a sentence transformer on a 2-vCPU Cloud Run instance would have taken ~2 hours per cold start.

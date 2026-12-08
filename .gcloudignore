@@ -1,0 +1,14 @@
+.git
+.venv
+__pycache__
+*.pyc
+.env
+.env.local
+notebooks/
+tests/
+docs/
+.github/
+data/raw/
+*.egg-info
+.pytest_cache
+.ruff_cache
